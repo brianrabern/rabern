@@ -36,13 +36,8 @@ const aiInProgress = [
   {
     title: "Newcomb's Problem in frontier models",
     detail:
-      "How language models choose in Newcomb-style problems when the other party is a copy of the same model. Manuscript in preparation.",
-  },
-  {
-    title: "The judgment-action gap in LLM agents",
-    detail:
-      "When what a model judges it should do and what it then does come apart. Behavioural and interpretability experiments under way.",
-    href: "https://github.com/brianrabern/mats-judgment-action-gap",
+      "How language models choose in Newcomb-style problems when the other party is a copy of the same model. Draft manuscript.",
+    href: "https://philpapers.org/rec/RABKAA-3",
   },
   {
     title: "A partition proof of the Borodin–Kostochka conjecture",
