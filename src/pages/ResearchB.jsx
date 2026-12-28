@@ -56,16 +56,18 @@ const aiInProgress = [
   },
 ];
 
+const views = [
+  { id: "articles", label: "Articles" },
+  { id: "books", label: "Books" },
+  { id: "ai", label: "AI research" },
+];
+
 const Research = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  const [toggle, setToggle] = useState(false);
-
-  function onToggleBooks(e) {
-    setToggle(e.target.checked);
-  }
+  const [view, setView] = useState("articles");
 
   return (
     <main className="pb-12">
@@ -82,67 +84,6 @@ const Research = () => {
         </Link>
       </header>
 
-      <section id="ai-research" className="mb-10">
-        <h2 className="font-mono text-[11px] uppercase tracking-[0.2em] text-base-content/50 mb-4">
-          AI research
-        </h2>
-        <div className="console-panel p-4 sm:p-6">
-          <p className="font-sans text-sm text-base-content/65 leading-relaxed m-0 mb-6 max-w-prose">
-            My current research brings formal semantics, logic, and decision
-            theory to AI systems.
-          </p>
-          <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary/70 mb-3">
-            Peer-reviewed
-          </h3>
-          <ul className="list-none pl-0 m-0 mb-8 space-y-3">
-            {aiPublished.map((item) => (
-              <li key={item.title} className="font-sans text-sm leading-relaxed">
-                <a
-                  href={item.href}
-                  className="text-base-content/90 font-semibold hover:text-primary hover:underline focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded"
-                >
-                  {item.title}
-                </a>
-                <span className="block text-base-content/60">{item.detail}</span>
-              </li>
-            ))}
-          </ul>
-          <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-base-content/45 mb-3">
-            Preprints and work in progress
-          </h3>
-          <ul className="list-none pl-0 m-0 space-y-3">
-            {aiInProgress.map((item) => (
-              <li key={item.title} className="font-sans text-sm leading-relaxed">
-                {item.href ? (
-                  <a
-                    href={item.href}
-                    className="text-base-content/70 hover:text-primary hover:underline focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded"
-                  >
-                    {item.title}
-                  </a>
-                ) : (
-                  <span className="text-base-content/70">{item.title}</span>
-                )}
-                <span className="block text-base-content/50">
-                  {item.detail}
-                  {item.code ? (
-                    <>
-                      {" "}
-                      <a
-                        href={item.code}
-                        className="text-primary hover:underline focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded"
-                      >
-                        Lean proof (bkdb)
-                      </a>
-                    </>
-                  ) : null}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       <section className="console-panel p-4 sm:p-6 mb-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-4">
@@ -151,20 +92,27 @@ const Research = () => {
               alt=""
               className="w-16 h-16 rounded-full object-cover opacity-90 border border-base-300/60"
             />
-            <div className="form-control flex flex-row items-center gap-3">
-              <span className="font-mono text-xs uppercase tracking-wider text-base-content/50">
-                Articles
-              </span>
-              <input
-                type="checkbox"
-                className="toggle toggle-primary"
-                checked={toggle}
-                onChange={onToggleBooks}
-                aria-label="Toggle books versus articles"
-              />
-              <span className="font-mono text-xs uppercase tracking-wider text-base-content/50">
-                Books
-              </span>
+            <div
+              className="inline-flex rounded border border-base-300 overflow-hidden"
+              role="tablist"
+              aria-label="Research sections"
+            >
+              {views.map(({ id, label }) => (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  aria-selected={view === id}
+                  onClick={() => setView(id)}
+                  className={`font-mono text-[11px] uppercase tracking-wider px-3 py-2 border-r border-base-300 last:border-r-0 focus:outline-none focus-visible:ring-1 focus-visible:ring-primary ${
+                    view === id
+                      ? "bg-primary/15 text-primary"
+                      : "text-base-content/50 hover:text-base-content/85 hover:bg-base-200/40"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
             </div>
           </div>
 
@@ -242,7 +190,7 @@ const Research = () => {
         </div>
       </section>
 
-      {!toggle && (
+      {view === "articles" && (
         <>
           <h2 className="font-mono text-center text-[11px] uppercase tracking-[0.2em] text-base-content/50 mb-4">
             Articles
@@ -250,7 +198,7 @@ const Research = () => {
           <PublicationArticleList publications={publicationsData} />
         </>
       )}
-      {toggle && (
+      {view === "books" && (
         <>
           <h2 className="font-mono text-center text-[11px] uppercase tracking-[0.2em] text-base-content/50 mb-4">
             Books and edited volumes
@@ -264,6 +212,69 @@ const Research = () => {
             ))}
           </div>
         </>
+      )}
+
+      {view === "ai" && (
+      <section id="ai-research">
+        <h2 className="font-mono text-center text-[11px] uppercase tracking-[0.2em] text-base-content/50 mb-4">
+          AI research
+        </h2>
+        <div className="console-panel p-4 sm:p-6">
+          <p className="font-sans text-sm text-base-content/65 leading-relaxed m-0 mb-6 max-w-prose">
+            My current research brings formal semantics, logic, and decision
+            theory to AI systems.
+          </p>
+          <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary/70 mb-3">
+            Peer-reviewed
+          </h3>
+          <ul className="list-none pl-0 m-0 mb-8 space-y-3">
+            {aiPublished.map((item) => (
+              <li key={item.title} className="font-sans text-sm leading-relaxed">
+                <a
+                  href={item.href}
+                  className="text-base-content/90 font-semibold hover:text-primary hover:underline focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded"
+                >
+                  {item.title}
+                </a>
+                <span className="block text-base-content/60">{item.detail}</span>
+              </li>
+            ))}
+          </ul>
+          <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-base-content/45 mb-3">
+            Preprints and work in progress
+          </h3>
+          <ul className="list-none pl-0 m-0 space-y-3">
+            {aiInProgress.map((item) => (
+              <li key={item.title} className="font-sans text-sm leading-relaxed">
+                {item.href ? (
+                  <a
+                    href={item.href}
+                    className="text-base-content/70 hover:text-primary hover:underline focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded"
+                  >
+                    {item.title}
+                  </a>
+                ) : (
+                  <span className="text-base-content/70">{item.title}</span>
+                )}
+                <span className="block text-base-content/50">
+                  {item.detail}
+                  {item.code ? (
+                    <>
+                      {" "}
+                      <a
+                        href={item.code}
+                        className="text-primary hover:underline focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded"
+                      >
+                        Lean proof (bkdb)
+                      </a>
+                    </>
+                  ) : null}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
       )}
 
       <div className="mt-12 pt-8 border-t border-base-300/80">
