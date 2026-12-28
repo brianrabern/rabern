@@ -40,9 +40,11 @@ const aiInProgress = [
     href: "https://philpapers.org/rec/RABKAA-3",
   },
   {
-    title: "Newcomb's Problem in frontier models",
+    title:
+      "Newcomb's Problem and the Prisoner's Dilemma in Frontier Language Models",
     detail:
-      "How language models choose in Newcomb-style problems when the other party is a copy of the same model. Manuscript in preparation.",
+      "Puts the structure Lewis found common to both puzzles to eight frontier models, with the predictor realized as a second call to the same model. Draft manuscript.",
+    href: "https://philpapers.org/rec/RABNPA",
   },
   {
     title: "A partition proof of the Borodin–Kostochka conjecture",
