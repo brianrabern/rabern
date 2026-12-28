@@ -16,6 +16,40 @@ const publicationsDataBooks = brianPublicationsDataBooks || [];
 
 const CV_URL = "/cv";
 
+const aiPublished = [
+  {
+    title:
+      "LogicSkills: A Structured Benchmark for Formal Reasoning in Large Language Models",
+    detail:
+      "Findings of EMNLP 2026, with Philipp Mondorf and Barbara Plank.",
+    href: "https://arxiv.org/abs/2602.06533",
+  },
+  {
+    title: "Humanity's Last Exam",
+    detail:
+      "Nature 649 (2026). Contributor of logic questions; member of the HLE Contributors Consortium.",
+    href: "https://doi.org/10.1038/s41586-025-09962-4",
+  },
+];
+
+const aiInProgress = [
+  {
+    title: "Newcomb's Problem in frontier models",
+    detail:
+      "How language models choose in Newcomb-style problems when the other party is a copy of the same model. Manuscript in preparation.",
+  },
+  {
+    title: "The judgment-action gap in LLM agents",
+    detail:
+      "When what a model judges it should do and what it then does come apart. Behavioural and interpretability experiments under way.",
+  },
+  {
+    title: "Konigsberg and the Borodin–Kostochka conjecture",
+    detail:
+      "An agentic research assistant for graph theory, and Lean formalization work on the Borodin–Kostochka conjecture. Ongoing.",
+  },
+];
+
 const Research = () => {
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -33,6 +67,18 @@ const Research = () => {
         <h1 className="font-mono text-2xl uppercase tracking-[0.1em] text-primary m-0">
           Research
         </h1>
+        <div className="flex gap-2">
+        <button
+          type="button"
+          onClick={() =>
+            document
+              .getElementById("ai-research")
+              ?.scrollIntoView({ behavior: "smooth" })
+          }
+          className="font-mono text-[11px] uppercase tracking-wider inline-flex items-center w-fit px-3 py-2 rounded border border-base-300 text-base-content/70 hover:text-primary hover:border-primary/40 focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+        >
+          AI research ↓
+        </button>
         <Link
           to={CV_URL}
           className="font-mono text-[11px] uppercase tracking-wider inline-flex items-center w-fit px-3 py-2 rounded border border-base-300 text-base-content/70 hover:text-primary hover:border-primary/40 focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
@@ -40,6 +86,7 @@ const Research = () => {
         >
           CV
         </Link>
+        </div>
       </header>
 
       <section className="console-panel p-4 sm:p-6 mb-8">
@@ -164,6 +211,45 @@ const Research = () => {
           </div>
         </>
       )}
+
+      <section id="ai-research" className="mt-12 scroll-mt-4">
+        <h2 className="font-mono text-center text-[11px] uppercase tracking-[0.2em] text-base-content/50 mb-4">
+          AI research
+        </h2>
+        <div className="console-panel p-4 sm:p-6">
+          <p className="font-sans text-sm text-base-content/65 leading-relaxed m-0 mb-6 max-w-prose">
+            My current research brings formal semantics, logic, and decision
+            theory to AI systems.
+          </p>
+          <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary/70 mb-3">
+            Peer-reviewed
+          </h3>
+          <ul className="list-none pl-0 m-0 mb-8 space-y-3">
+            {aiPublished.map((item) => (
+              <li key={item.title} className="font-sans text-sm leading-relaxed">
+                <a
+                  href={item.href}
+                  className="text-base-content/90 font-semibold hover:text-primary hover:underline focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded"
+                >
+                  {item.title}
+                </a>
+                <span className="block text-base-content/60">{item.detail}</span>
+              </li>
+            ))}
+          </ul>
+          <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-base-content/45 mb-3">
+            Work in progress
+          </h3>
+          <ul className="list-none pl-0 m-0 space-y-3">
+            {aiInProgress.map((item) => (
+              <li key={item.title} className="font-sans text-sm leading-relaxed">
+                <span className="text-base-content/70">{item.title}</span>
+                <span className="block text-base-content/50">{item.detail}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <div className="mt-12 pt-8 border-t border-base-300/80">
         <div className="flex flex-wrap justify-center gap-2 mb-6 opacity-80">

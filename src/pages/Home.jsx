@@ -43,27 +43,63 @@ export default function Home() {
               >
                 <SiGooglescholar />
               </a>
+              <a
+                href="https://philpeople.org/profiles/brian-rabern"
+                className="font-mono text-[11px] tracking-wider hover:text-primary focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded"
+                aria-label="PhilPeople"
+                title="PhilPeople"
+              >
+                phil
+              </a>
             </div>
           </aside>
           <div className="min-w-0 p-4 sm:p-6">
             <p className="font-sans text-sm sm:text-base leading-relaxed text-base-content/65 m-0 text-justify hyphens-auto">
-              I'm a software engineer focused on backend systems and AI
-              integrations. Before moving into tech I spent a decade as a
-              professor at the University of Edinburgh — officially a{" "}
+              I'm a philosopher of language and logic. I took my PhD at the
+              Australian National University, supervised by David Chalmers,
+              and spent a decade at the University of Edinburgh, most recently
+              as{" "}
               <a
                 className="text-primary hover:underline focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded"
                 href="https://en.wikipedia.org/wiki/Reader_(academic_rank)"
               >
                 Reader
+              </a>{" "}
+              in Philosophy, where I co-founded the meaning science group. I'm
+              the author of more than 40 papers and chapters, co-editor (with
+              Derek Ball) of{" "}
+              <a
+                className="text-primary hover:underline focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded"
+                href="https://philpapers.org/rec/BALTSO-32"
+              >
+                <em>The Science of Meaning</em>
+              </a>{" "}
+              (Oxford University Press, 2018), and co-author (with Ned Hall and
+              Wolfgang Schwarz) of the Stanford Encyclopedia of Philosophy entry{" "}
+              <a
+                className="text-primary hover:underline focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded"
+                href="https://plato.stanford.edu/entries/lewis-metaphysics/"
+              >
+                "David Lewis's Metaphysics"
               </a>
-              — where I published on logic, formal semantics, and philosophy.
-              When time permits I still do research at the intersection of
-              logic, philosophy, and AI, and am slowly working on a book about
-              my favorite puzzles and paradoxes. I did my PhD at Australian
-              National University and my BA and MA at University of Oregon and
-              UC Boulder, respectively. When not in front of a computer, I enjoy
-              yoga, hiking, camping, kayaking, and generally getting out into
-              the mountains, rivers, and lakes of Oregon.
+              .
+            </p>
+            <p className="font-sans text-sm sm:text-base leading-relaxed text-base-content/65 m-0 mt-4 text-justify hyphens-auto">
+              My current{" "}
+              <Link className="text-primary hover:underline focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded" to="/research">
+                research
+              </Link>{" "}
+              brings formal semantics, logic, and decision theory to AI
+              systems. That includes{" "}
+              <a className="text-primary hover:underline focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded" href="https://arxiv.org/abs/2602.06533">
+                LogicSkills
+              </a>
+              , a benchmark for formal reasoning in language models (Findings
+              of EMNLP 2026, with Philipp Mondorf and Barbara Plank), and work
+              in progress on Newcomb's Problem in frontier models. I also work
+              as a senior software engineer building AI systems. I'm based in
+              Bend, Oregon, and when not in front of a computer I'm usually out
+              in the mountains, rivers, and lakes.
             </p>
             <div className="mt-6 flex flex-wrap gap-2 text-left">
               <Link

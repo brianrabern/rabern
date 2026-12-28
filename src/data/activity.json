@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-09-04T12:00:00.000Z",
+  "updatedAt": "2026-12-28T12:00:00.000Z",
   "items": [
     {
       "kind": "paper",
@@ -39,7 +39,7 @@
     },
     {
       "kind": "other",
-      "summary": "Logic questions included in Humanity's Last Exam, an expert-level academic benchmark for AI (Nature).",
+      "summary": "Contributed logic questions to Humanity's Last Exam, an expert-level academic benchmark for AI (Nature); member of the HLE Contributors Consortium.",
       "href": "https://www.nature.com/articles/s41586-025-09962-4",
       "date": "2026-01"
     }

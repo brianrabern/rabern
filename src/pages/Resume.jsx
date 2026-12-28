@@ -56,13 +56,6 @@ const Resume = () => {
               >
                 brian.rabern@gmail.com
               </a>
-              <span className="text-base-content/35"> · </span>
-              <a
-                href="tel:+15415304337"
-                className="hover:text-primary hover:underline"
-              >
-                541-530-4337
-              </a>
             </p>
             <p className="m-0">
               <a
@@ -203,7 +196,7 @@ const Resume = () => {
           <div className={jobBlock}>
             <div className={jobHead}>
               <h3 className={`${jobTitle} m-0`}>
-                Professor, University of Edinburgh
+                Reader in Philosophy, University of Edinburgh
               </h3>
               <p className={`${jobWhen} m-0`}>2013–2023</p>
             </div>
@@ -237,7 +230,8 @@ const Resume = () => {
               (Humanity&apos;s Last Exam). <em>Nature</em>, 2026, 649:
               1139–1146.{" "}
               <span className="text-base-content/50">
-                HLE Contributors Consortium; contributed logic questions
+                member of the HLE Contributors Consortium; contributed logic
+                questions
               </span>
             </li>
             <li className={bulletItem}>
