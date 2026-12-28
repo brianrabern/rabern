@@ -44,9 +44,14 @@ const aiInProgress = [
       "When what a model judges it should do and what it then does come apart. Behavioural and interpretability experiments under way.",
   },
   {
-    title: "Konigsberg and the Borodin–Kostochka conjecture",
+    title: "A partition proof of the Borodin–Kostochka conjecture",
     detail:
-      "An agentic research assistant for graph theory, and Lean formalization work on the Borodin–Kostochka conjecture. Ongoing.",
+      "Preprint, with Chris Vlessis; formalized in Lean 4. Not yet peer-reviewed.",
+    href: "https://arxiv.org/abs/2612.39535",
+  },
+  {
+    title: "Konigsberg",
+    detail: "An agentic research assistant for graph theory. Ongoing.",
   },
 ];
 
@@ -238,12 +243,21 @@ const Research = () => {
             ))}
           </ul>
           <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-base-content/45 mb-3">
-            Work in progress
+            Preprints and work in progress
           </h3>
           <ul className="list-none pl-0 m-0 space-y-3">
             {aiInProgress.map((item) => (
               <li key={item.title} className="font-sans text-sm leading-relaxed">
-                <span className="text-base-content/70">{item.title}</span>
+                {item.href ? (
+                  <a
+                    href={item.href}
+                    className="text-base-content/70 hover:text-primary hover:underline focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded"
+                  >
+                    {item.title}
+                  </a>
+                ) : (
+                  <span className="text-base-content/70">{item.title}</span>
+                )}
                 <span className="block text-base-content/50">{item.detail}</span>
               </li>
             ))}

@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import activity from "../data/activity.json";
 
 const KIND_LABEL = {
@@ -7,6 +7,8 @@ const KIND_LABEL = {
   code: "CODE",
   other: "NOTE",
 };
+
+const VISIBLE_COUNT = 7;
 
 function parseActivitySortTime(dateStr) {
   if (!dateStr || typeof dateStr !== "string") return 0;
@@ -49,6 +51,10 @@ export default function ActivityPanel() {
       (a, b) => parseActivitySortTime(b.date) - parseActivitySortTime(a.date)
     );
   }, [rawItems]);
+
+  const [showArchive, setShowArchive] = useState(false);
+  const archivedCount = Math.max(0, items.length - VISIBLE_COUNT);
+  const shown = showArchive ? items : items.slice(0, VISIBLE_COUNT);
 
   const updated =
     updatedAt &&
@@ -94,7 +100,7 @@ export default function ActivityPanel() {
         </p>
       ) : (
         <ul className="space-y-2 font-sans text-sm text-base-content/80">
-          {items.map((item, i) => {
+          {shown.map((item, i) => {
             const label = KIND_LABEL[item.kind] ?? KIND_LABEL.other;
             const when = formatActivityDate(item.date);
             const key = [item.kind, item.date, item.summary, i].join("|");
@@ -130,6 +136,16 @@ export default function ActivityPanel() {
           })}
         </ul>
       )}
+      {archivedCount > 0 ? (
+        <button
+          type="button"
+          onClick={() => setShowArchive((v) => !v)}
+          aria-expanded={showArchive}
+          className="font-mono text-[10px] uppercase tracking-widest text-base-content/55 hover:text-primary mt-4 focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded"
+        >
+          {showArchive ? "▾ hide archive" : `▸ archive (${archivedCount})`}
+        </button>
+      ) : null}
       {updated ? (
         <p className="font-mono text-[10px] uppercase tracking-widest text-base-content/40 mt-4">
           Last updated · {updated}

@@ -3,6 +3,12 @@
   "items": [
     {
       "kind": "paper",
+      "summary": "Preprint: \"A partition proof of the Borodin–Kostochka conjecture,\" formalized in Lean 4 (arXiv, with Chris Vlessis).",
+      "href": "https://arxiv.org/abs/2612.39535",
+      "date": "2026-12"
+    },
+    {
+      "kind": "paper",
       "summary": "LogicSkills accepted at Findings of EMNLP 2026 (Budapest).",
       "href": "https://arxiv.org/abs/2602.06533",
       "date": "2026-10"
