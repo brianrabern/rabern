@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.3db84ebc.css",
-    "main.js": "/static/js/main.de6a62aa.js",
+    "main.css": "/static/css/main.5922c5ee.css",
+    "main.js": "/static/js/main.b96aae4b.js",
     "static/media/photo3.jpeg": "/static/media/photo3.75e2dbee3c47733de03b.jpeg",
     "static/media/photo2.jpeg": "/static/media/photo2.636fbabdc56ac9bd2a17.jpeg",
     "static/media/photo16.jpeg": "/static/media/photo16.f44c99d23aa9bca573d7.jpeg",
@@ -35,11 +35,11 @@
     "static/media/photo6.jpeg": "/static/media/photo6.80abf4bb9e3b5efde7ff.jpeg",
     "static/media/photo7.jpeg": "/static/media/photo7.41fabd6ce955ed251c23.jpeg",
     "index.html": "/index.html",
-    "main.3db84ebc.css.map": "/static/css/main.3db84ebc.css.map",
-    "main.de6a62aa.js.map": "/static/js/main.de6a62aa.js.map"
+    "main.5922c5ee.css.map": "/static/css/main.5922c5ee.css.map",
+    "main.b96aae4b.js.map": "/static/js/main.b96aae4b.js.map"
   },
   "entrypoints": [
-    "static/css/main.3db84ebc.css",
-    "static/js/main.de6a62aa.js"
+    "static/css/main.5922c5ee.css",
+    "static/js/main.b96aae4b.js"
   ]
 }
