@@ -65,41 +65,20 @@ export default function Home() {
               >
                 Reader
               </a>{" "}
-              in Philosophy, where I co-founded the meaning science group. I'm
-              the author of more than 40 papers and chapters, co-editor (with
-              Derek Ball) of{" "}
-              <a
-                className="text-primary hover:underline focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded"
-                href="https://philpapers.org/rec/BALTSO-32"
-              >
+              in Philosophy. I'm the author of more than 40 research articles
+              and chapters and co-editor of{" "}
+              <a className="text-primary hover:underline focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded" href="https://philpapers.org/rec/BALTSO-32">
                 <em>The Science of Meaning</em>
               </a>{" "}
-              (Oxford University Press, 2018), and co-author (with Ned Hall and
-              Wolfgang Schwarz) of the Stanford Encyclopedia of Philosophy entry{" "}
-              <a
-                className="text-primary hover:underline focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded"
-                href="https://plato.stanford.edu/entries/lewis-metaphysics/"
-              >
-                "David Lewis's Metaphysics"
-              </a>
-              .
-            </p>
-            <p className="font-sans text-sm sm:text-base leading-relaxed text-base-content/65 m-0 mt-4 text-justify hyphens-auto">
-              My current{" "}
+              (Oxford University Press, 2018). My{" "}
               <Link className="text-primary hover:underline focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded" to="/research">
-                research
+                current research
               </Link>{" "}
               brings formal semantics, logic, and decision theory to AI
-              systems. That includes{" "}
-              <a className="text-primary hover:underline focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded" href="https://arxiv.org/abs/2602.06533">
-                LogicSkills
-              </a>
-              , a benchmark for formal reasoning in language models (Findings
-              of EMNLP 2026, with Philipp Mondorf and Barbara Plank), and work
-              in progress on Newcomb's Problem in frontier models. I also work
-              as a senior software engineer building AI systems. I'm based in
-              Bend, Oregon, and when not in front of a computer I'm usually out
-              in the mountains, rivers, and lakes.
+              systems, and I also build AI systems as a software engineer. I'm
+              slowly working on a book about my favorite puzzles and paradoxes.
+              I'm based in Bend, Oregon, and when not in front of a computer
+              I'm usually out in the mountains, rivers, and lakes.
             </p>
             <div className="mt-6 flex flex-wrap gap-2 text-left">
               <Link
