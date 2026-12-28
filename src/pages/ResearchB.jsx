@@ -42,6 +42,7 @@ const aiInProgress = [
     title: "The judgment-action gap in LLM agents",
     detail:
       "When what a model judges it should do and what it then does come apart. Behavioural and interpretability experiments under way.",
+    href: "https://github.com/brianrabern/mats-judgment-action-gap",
   },
   {
     title: "A partition proof of the Borodin–Kostochka conjecture",
@@ -53,6 +54,7 @@ const aiInProgress = [
   {
     title: "Konigsberg",
     detail: "An agentic research assistant for graph theory. Ongoing.",
+    href: "https://github.com/brianrabern/konigsberg",
   },
 ];
 
