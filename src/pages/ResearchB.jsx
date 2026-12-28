@@ -34,10 +34,15 @@ const aiPublished = [
 
 const aiInProgress = [
   {
+    title: "Knowledge and Action in LLM Systems",
+    detail:
+      "Defines the vocabulary of LLM systems (tool, harness, skill, memory, RAG, MCP, agent) from one fact: a language model is a stateless function from tokens to a distribution over tokens. Draft manuscript.",
+    href: "https://philpapers.org/rec/RABKAA-3",
+  },
+  {
     title: "Newcomb's Problem in frontier models",
     detail:
-      "How language models choose in Newcomb-style problems when the other party is a copy of the same model. Draft manuscript.",
-    href: "https://philpapers.org/rec/RABKAA-3",
+      "How language models choose in Newcomb-style problems when the other party is a copy of the same model. Manuscript in preparation.",
   },
   {
     title: "A partition proof of the Borodin–Kostochka conjecture",
