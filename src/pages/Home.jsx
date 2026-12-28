@@ -67,7 +67,7 @@ export default function Home() {
               </a>{" "}
               in Philosophy. I'm the author of more than 40 research articles
               and chapters and co-editor of{" "}
-              <a className="text-primary hover:underline focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded" href="https://philpapers.org/rec/BALTSO-32">
+              <a className="text-primary hover:underline focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded" href="https://global.oup.com/academic/product/the-science-of-meaning-9780198739548">
                 <em>The Science of Meaning</em>
               </a>{" "}
               (Oxford University Press, 2018). My{" "}

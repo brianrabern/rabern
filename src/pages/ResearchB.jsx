@@ -46,8 +46,9 @@ const aiInProgress = [
   {
     title: "A partition proof of the Borodin–Kostochka conjecture",
     detail:
-      "Preprint, with Chris Vlessis; formalized in Lean 4. Not yet peer-reviewed.",
+      "arXiv preprint, with C. Vlessis. Not yet peer-reviewed.",
     href: "https://arxiv.org/abs/2612.39535",
+    code: "https://github.com/brianrabern/bkdb",
   },
   {
     title: "Konigsberg",
@@ -72,18 +73,6 @@ const Research = () => {
         <h1 className="font-mono text-2xl uppercase tracking-[0.1em] text-primary m-0">
           Research
         </h1>
-        <div className="flex gap-2">
-        <button
-          type="button"
-          onClick={() =>
-            document
-              .getElementById("ai-research")
-              ?.scrollIntoView({ behavior: "smooth" })
-          }
-          className="font-mono text-[11px] uppercase tracking-wider inline-flex items-center w-fit px-3 py-2 rounded border border-base-300 text-base-content/70 hover:text-primary hover:border-primary/40 focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
-        >
-          AI research ↓
-        </button>
         <Link
           to={CV_URL}
           className="font-mono text-[11px] uppercase tracking-wider inline-flex items-center w-fit px-3 py-2 rounded border border-base-300 text-base-content/70 hover:text-primary hover:border-primary/40 focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
@@ -91,8 +80,68 @@ const Research = () => {
         >
           CV
         </Link>
-        </div>
       </header>
+
+      <section id="ai-research" className="mb-10">
+        <h2 className="font-mono text-[11px] uppercase tracking-[0.2em] text-base-content/50 mb-4">
+          AI research
+        </h2>
+        <div className="console-panel p-4 sm:p-6">
+          <p className="font-sans text-sm text-base-content/65 leading-relaxed m-0 mb-6 max-w-prose">
+            My current research brings formal semantics, logic, and decision
+            theory to AI systems.
+          </p>
+          <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary/70 mb-3">
+            Peer-reviewed
+          </h3>
+          <ul className="list-none pl-0 m-0 mb-8 space-y-3">
+            {aiPublished.map((item) => (
+              <li key={item.title} className="font-sans text-sm leading-relaxed">
+                <a
+                  href={item.href}
+                  className="text-base-content/90 font-semibold hover:text-primary hover:underline focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded"
+                >
+                  {item.title}
+                </a>
+                <span className="block text-base-content/60">{item.detail}</span>
+              </li>
+            ))}
+          </ul>
+          <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-base-content/45 mb-3">
+            Preprints and work in progress
+          </h3>
+          <ul className="list-none pl-0 m-0 space-y-3">
+            {aiInProgress.map((item) => (
+              <li key={item.title} className="font-sans text-sm leading-relaxed">
+                {item.href ? (
+                  <a
+                    href={item.href}
+                    className="text-base-content/70 hover:text-primary hover:underline focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded"
+                  >
+                    {item.title}
+                  </a>
+                ) : (
+                  <span className="text-base-content/70">{item.title}</span>
+                )}
+                <span className="block text-base-content/50">
+                  {item.detail}
+                  {item.code ? (
+                    <>
+                      {" "}
+                      <a
+                        href={item.code}
+                        className="text-primary hover:underline focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded"
+                      >
+                        Lean proof (bkdb)
+                      </a>
+                    </>
+                  ) : null}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <section className="console-panel p-4 sm:p-6 mb-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -216,54 +265,6 @@ const Research = () => {
           </div>
         </>
       )}
-
-      <section id="ai-research" className="mt-12 scroll-mt-4">
-        <h2 className="font-mono text-center text-[11px] uppercase tracking-[0.2em] text-base-content/50 mb-4">
-          AI research
-        </h2>
-        <div className="console-panel p-4 sm:p-6">
-          <p className="font-sans text-sm text-base-content/65 leading-relaxed m-0 mb-6 max-w-prose">
-            My current research brings formal semantics, logic, and decision
-            theory to AI systems.
-          </p>
-          <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary/70 mb-3">
-            Peer-reviewed
-          </h3>
-          <ul className="list-none pl-0 m-0 mb-8 space-y-3">
-            {aiPublished.map((item) => (
-              <li key={item.title} className="font-sans text-sm leading-relaxed">
-                <a
-                  href={item.href}
-                  className="text-base-content/90 font-semibold hover:text-primary hover:underline focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded"
-                >
-                  {item.title}
-                </a>
-                <span className="block text-base-content/60">{item.detail}</span>
-              </li>
-            ))}
-          </ul>
-          <h3 className="font-mono text-[10px] uppercase tracking-[0.2em] text-base-content/45 mb-3">
-            Preprints and work in progress
-          </h3>
-          <ul className="list-none pl-0 m-0 space-y-3">
-            {aiInProgress.map((item) => (
-              <li key={item.title} className="font-sans text-sm leading-relaxed">
-                {item.href ? (
-                  <a
-                    href={item.href}
-                    className="text-base-content/70 hover:text-primary hover:underline focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded"
-                  >
-                    {item.title}
-                  </a>
-                ) : (
-                  <span className="text-base-content/70">{item.title}</span>
-                )}
-                <span className="block text-base-content/50">{item.detail}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
 
       <div className="mt-12 pt-8 border-t border-base-300/80">
         <div className="flex flex-wrap justify-center gap-2 mb-6 opacity-80">

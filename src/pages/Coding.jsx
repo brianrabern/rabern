@@ -11,6 +11,19 @@ const featured = [
     github: "https://github.com/brianrabern/LogicSkills",
   },
   {
+    title: "bkdb",
+    blurb: "A Lean 4 proof of the Borodin–Kostochka conjecture.",
+    tags: ["Lean"],
+    live: "https://arxiv.org/abs/2612.39535",
+    github: "https://github.com/brianrabern/bkdb",
+  },
+  {
+    title: "Konigsberg",
+    blurb: "An agentic research assistant for graph theory.",
+    tags: ["agents", "graph theory"],
+    github: "https://github.com/brianrabern/konigsberg",
+  },
+  {
     title: "pyroboros",
     blurb:
       "A Python compiler, written in Python, that compiles Python into Python.",

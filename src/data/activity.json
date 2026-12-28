@@ -3,8 +3,14 @@
   "items": [
     {
       "kind": "paper",
-      "summary": "Preprint: \"A partition proof of the Borodin–Kostochka conjecture,\" formalized in Lean 4 (arXiv, with Chris Vlessis).",
+      "summary": "\"A partition proof of the Borodin–Kostochka conjecture\" (arXiv, with C. Vlessis).",
       "href": "https://arxiv.org/abs/2612.39535",
+      "date": "2026-12"
+    },
+    {
+      "kind": "code",
+      "summary": "bkdb: a Lean 4 proof of the Borodin–Kostochka conjecture.",
+      "href": "https://github.com/brianrabern/bkdb",
       "date": "2026-12"
     },
     {
