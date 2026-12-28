@@ -3,9 +3,6 @@ import { useEffect } from "react";
 import { AiFillGithub, AiFillLinkedin } from "react-icons/ai";
 import { FaArrowAltCircleUp } from "react-icons/fa";
 
-const RESUME_PDF_URL =
-  "https://drive.google.com/file/d/1SCT18ElauYOqbQuIJ9mCTvSd9Ze3HCIl/view?usp=sharing";
-
 const sectionTitle =
   "font-mono text-[10px] uppercase tracking-[0.2em] text-primary/70 mb-4 pb-2 border-b border-base-300/50";
 
@@ -39,14 +36,6 @@ const Resume = () => {
             <h1 className="font-mono text-2xl uppercase tracking-wide text-primary m-0">
               Brian Rabern
             </h1>
-            <a
-              href={RESUME_PDF_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono text-[10px] uppercase tracking-widest text-base-content/45 hover:text-primary focus:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded px-1 py-0.5 shrink-0"
-            >
-              PDF (Drive)
-            </a>
           </div>
           <div className="font-mono text-xs text-base-content/50 space-y-0.5">
             <p className="m-0">

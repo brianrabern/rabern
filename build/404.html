@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Brian Rabern</title>
+    <meta name="robots" content="noindex" />
+    <script>
+      // The site uses hash routes (/#/research). Send direct paths like
+      // /research to their hash equivalent; unknown paths land on home.
+      var known = ["research", "cv", "resume", "coding", "talking", "landon"];
+      var path = location.pathname.replace(/^\/+|\/+$/g, "");
+      var first = path.split("/")[0];
+      location.replace("/#/" + (known.indexOf(first) >= 0 ? path : ""));
+    </script>
+  </head>
+  <body>
+    <p><a href="/">brianrabern.net</a></p>
+  </body>
+</html>
