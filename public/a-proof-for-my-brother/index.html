@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Proof for My Brother</title>
+<meta name="author" content="Brian Rabern">
+<meta name="description" content="My brother Landon spent years trying to prove the Borodin-Kostochka conjecture. He died in 2020. This is how it was proved.">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="A Proof for My Brother">
+<meta property="og:description" content="My brother Landon spent years trying to prove the Borodin-Kostochka conjecture. He died in 2020. This is how it was proved.">
+<meta property="article:author" content="Brian Rabern">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A Proof for My Brother">
+<meta name="twitter:description" content="My brother Landon spent years trying to prove the Borodin-Kostochka conjecture. He died in 2020. This is how it was proved.">
+<link rel="canonical" href="https://brianrabern.net/a-proof-for-my-brother/">
+<meta property="og:url" content="https://brianrabern.net/a-proof-for-my-brother/">
+<meta property="og:image" content="https://brianrabern.net/a-proof-for-my-brother/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="A Proof for My Brother by Brian Rabern, beside a graph of five triangles colored with eight colors.">
+<meta name="twitter:image" content="https://brianrabern.net/a-proof-for-my-brother/card.png">
+<meta name="twitter:image:alt" content="A Proof for My Brother by Brian Rabern, beside a graph of five triangles colored with eight colors.">
+
+<style>
+  :root {
+    --paper: #fbfaf6;
+    --ink: #1d1c1a;
+    --soft: #5d5a54;
+    --rule: #dcd8cf;
+    --name: #8a3b24;
+    --link: #2c6a62;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #171614;
+      --ink: #e8e4dc;
+      --soft: #a39e94;
+      --rule: #3a3732;
+      --name: #d89a80;
+      --link: #86c5bb;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Charter, Georgia, serif;
+    font-size: 1.1875rem;
+    line-height: 1.62;
+    font-variant-numeric: oldstyle-nums;
+    text-rendering: optimizeLegibility;
+  }
+  main {
+    max-width: 34rem;
+    margin: 0 auto;
+    padding: 4.5rem 1.4rem 5rem;
+  }
+  h1 {
+    font-family: Baskerville, "Baskerville Old Face", "Libre Baskerville", "Iowan Old Style", Palatino, Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(2.1rem, 7vw, 3rem);
+    line-height: 1.12;
+    letter-spacing: -0.005em;
+    margin: 0 0 0.7rem;
+    text-wrap: balance;
+  }
+  .byline {
+    font-style: italic;
+    color: var(--name);
+    margin: 0 0 3rem;
+  }
+  p { margin: 0 0 1.05em; }
+  a {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    text-decoration-color: color-mix(in srgb, var(--link) 45%, transparent);
+  }
+  a:hover { text-decoration-color: currentColor; }
+  a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
+  blockquote {
+    margin: 0 0 1.05em;
+    padding: 0 0 0 1.1rem;
+    font-style: italic;
+    font-size: 0.95em;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  code, .commit {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 0.84em;
+  }
+  .commit {
+    margin: 0 0 1.25em;
+    padding: 0.15rem 0 0.15rem 0.9rem;
+    border-left: 2px solid var(--rule);
+    white-space: pre-wrap;
+  }
+  .break {
+    text-align: center;
+    color: var(--name);
+    margin: 2.2rem 0 2rem;
+    font-size: 1.15em;
+    line-height: 1;
+  }
+  .last { margin-top: 1.05em; }
+  footer {
+    margin-top: 3.2rem;
+    padding-top: 1.3rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.95em;
+  }
+  footer .dot { color: var(--soft); margin: 0 0.55em; }
+  @media (max-width: 26rem) {
+    body { font-size: 1.0625rem; }
+    main { padding-top: 3rem; }
+  }
+  @media print {
+    body { background: #fff; color: #000; font-size: 11pt; }
+    main { max-width: none; padding: 0; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+<article>
+  <header>
+    <h1>A Proof for My Brother</h1>
+    <p class="byline">Brian Rabern</p>
+  </header>
+
+  <p>In high school my brother Landon Rabern wrote a chess program called Betsy. By 2000 he was training neural nets by having Betsy play against itself, but he soon ran up against the limits of his hardware. As he <a href="https://github.com/landon/Research/blob/c51b103176f5a583266e053df238af9abf421906/jobs/2019/personal_ai.tex#L12-L19">put it in 2019</a>,</p>
+
+  <blockquote>&ldquo;To avoid spinning my wheels while waiting for faster hardware, I decided to put my machine intelligence ambitions on hold and study mathematics instead.&rdquo;</blockquote>
+
+  <p>While working as a programmer, Landon taught himself graph theory and more or less planned his mathematical life around proving the Borodin-Kostochka conjecture (BK). The job gave him access to some very powerful computers during off-peak hours. By 2015 he&rsquo;d written <a href="https://github.com/landon/MachineLearning/tree/6ac4c0a0b90836ff4a91b2f1185a246289edf593/ReinforcementLearning/Examples">a program</a> to train two neural nets to play a game in which they took turns coloring the edges of a graph.</p>
+
+  <p>Landon and I got obsessed with puzzles, paradoxes and problems together. We wrote papers on logic and we texted about math, philosophy and AI pretty much every day. He died in 2020, at 39, and it&rsquo;s still hard for me to believe he hasn&rsquo;t been here to see all this and tell the rest of us what to do with it.</p>
+
+  <p>I could really have used his help these last few months. I&rsquo;ve been working on the Borodin-Kostochka conjecture.</p>
+
+  <p>I&rsquo;m a philosopher and logician turned software engineer. I&rsquo;d been watching the progress of AI in math and wondering what similar developments might look like in logic and philosophy. One of the things I tried was getting the models to formalize a proof of Brooks&rsquo; theorem on graph coloring in Lean, a system that lets you state a theorem precisely and have a computer check a proof of it.</p>
+
+  <p>You&rsquo;ve probably heard of the four color theorem, which says that you can color any map with four colors so that regions sharing a border get different colors. Put a dot in each region and draw a line between two dots whenever their regions share a border. At this point you can erase the map and you&rsquo;re left with exactly the same coloring problem.</p>
+
+  <p>Now suppose you can join up the dots any way you like, provided no dot has more than nine neighbors. Brooks&rsquo; theorem tells you that nine colors will suffice unless ten of the dots are all joined to one another. In 1977 Borodin and Kostochka conjectured that eight would suffice unless nine are all joined to one another. Landon spent a good part of his career trying to save that one color.</p>
+
+  <p>As it happens, Landon had left me quite a few proofs of Brooks&rsquo; theorem to choose from. One of them, <a href="https://arxiv.org/abs/1409.6812"><em>Yet another proof of Brooks&rsquo; theorem</em></a>, appeared in a <a href="https://doi.org/10.1016/j.disc.2023.113507">special issue of <em>Discrete Mathematics</em></a> that Dan Cranston, Hal Kierstead and I edited in Landon&rsquo;s memory in 2023. Here&rsquo;s how we ended our introduction.</p>
+
+  <blockquote>&ldquo;By picking up the tools and continuing Landon&rsquo;s work, we can honor his memory and contribute to the steady advancement of human knowledge.&rdquo;</blockquote>
+
+  <p>Landon had conveniently left most of the tools on <a href="https://github.com/landon">GitHub</a>. So I thought, as a sort of tribute to Landon, I&rsquo;d point some of the best AI models at BK and see if we could make any progress.</p>
+
+  <p>I gathered up his papers, dissertation, unpublished notes, unfinished books, code and data. In one folder there&rsquo;s a file called <code>monster.tex</code> (<em>Taming the Borodin-Kostochka monster</em>) and a little file from 2020 called <code>lemma1.tex</code>. To follow a reference in that last file you need to go back to the long first version of a paper he wrote with Dan. I spent quite a bit of time figuring out things I could have found out in about thirty seconds by asking Landon.</p>
+
+  <p>I built a system for doing graph theory with AI agents and called it <a href="https://github.com/brianrabern/konigsberg">Konigsberg</a>. Initially I was using a Qwen model I could run locally for days at a time, which was very useful for finding bugs in my code. I don&rsquo;t think we made any progress on the math.</p>
+
+  <p>With Opus 5.5 I got some promising partial results and a fairly clear idea of where the dead ends were. Mostly I was organizing what Landon and his collaborators had already done. Eventually I figured I needed a really good idea or a much stronger model and I didn&rsquo;t have either.</p>
+
+  <p>So I wrote a <a href="https://github.com/brianrabern/bkdb/blob/7570f2f/docs/STATUS.md#0-handoff-start-here">handoff document</a> for future AI models with the goal stated in Lean, some smaller problems to try first and an account of the traps we&rsquo;d fallen into. I&rsquo;d had some experience by then with how pleased the models could be with their own work. One rule was &ldquo;Nothing moves to <em>proved</em> on the strength of the session that wrote it.&rdquo;</p>
+
+  <p>I wrote to some researchers at AI labs and applied for access to better models. I suspect I&rsquo;d still be waiting if I hadn&rsquo;t happened to mention all this to my friend Chris Vlessis. Fable 5.2 and Astra 6.3 had just come out and Chris had some tokens to burn, so he thought he&rsquo;d take a shot at it.</p>
+
+  <p>Almost immediately Chris got a result I&rsquo;d been after for months. It was one of the things I&rsquo;d put in the handoff as worth publishing in its own right, and it set us off on a race to see if we could get the whole thing.</p>
+
+  <p>Chris and I are both software engineers and, like Landon, we were using the most powerful tools we could get our hands on to try to prove BK. Our agents were coming up with ideas, finding counterexamples, writing proofs and formalizing them in Lean. We&rsquo;d have them push whatever they&rsquo;d come up with to a shared GitHub repository called <a href="https://github.com/brianrabern/bkdb">bkdb</a> and get the other guy&rsquo;s agents to try to break it or use it to get a little further. It was a lot of fun.</p>
+
+  <p>But every time we got down to a couple of cases, each would break up into a whole bunch of new cases. We were about ready to call it quits and tell some graph theorists about the first result when we decided to give it one last go.</p>
+
+  <p>At 11:40 on the morning of December 22, 2026, the <a href="https://github.com/brianrabern/bkdb/blob/7570f2f/docs/TOWARD_BK9.md#L2545-L2547">research log</a> on my side reads &ldquo;Not finished. Goal A and Goal B are open.&rdquo; Seventeen minutes later Chris committed a 61 page candidate proof his agents had written for the degree-nine case. A couple of hours later he pushed about 85,000 lines of Lean. Here&rsquo;s how Chris&rsquo;s name and commit message appear in the <a href="https://github.com/brianrabern/bkdb/commit/1428277">Git log</a>.</p>
+
+  <p class="commit">Cheeto Fingers  ·  full bk9 proof</p>
+
+  <p>BK says the same thing for ten neighbors and nine colors, eleven neighbors and ten colors, and so on. It was known that proving it for nine would suffice, and Chris&rsquo;s agents had got us nine. That afternoon we formalized the rest of the argument using a lemma from a <a href="https://arxiv.org/abs/0907.3705">paper Landon published in 2011</a>. In fact, <a href="https://github.com/brianrabern/bkdb/blob/7570f2f/docs/LANDON_TRACE.md">Landon&rsquo;s work</a> runs all through the proof. It starts with the minimal counterexamples he and Dan studied, uses their lemmas about cliques and extends the partition method from his dissertation. It was particularly satisfying to see that the combinatorial approach Landon and his collaborators had developed had been vindicated.</p>
+
+  <p>By 6:55 that evening we had a <a href="https://github.com/brianrabern/bkdb/tree/c8d4eef/proofs/bk9-core">Lean-verified proof</a> of the full conjecture. Chris and I had some beers at Deschutes Brewery to celebrate and compare notes.</p>
+
+  <p>I knew we had a sound proof of BK, but I still didn&rsquo;t understand <em>why</em> BK was true. I&rsquo;d been looking forward to spending the next few months poking around in the Lean proof and trying to figure that out.</p>
+
+  <p>One of Landon&rsquo;s strategies for working on BK was to get a computer to prove some special case and then go back and prove it by hand in the hope of seeing how to prove something more general. I think that&rsquo;s also part of the reason he kept coming up with <a href="https://arxiv.org/abs/1403.0479">new proofs of Brooks&rsquo; theorem</a>. He certainly had no doubts about the truth of the theorem or the soundness of the proofs he already had. He was trying to get at the underlying mathematical facts that made it true, to carve nature at its joints.</p>
+
+  <p>I figured we could sit on our proof for a while. I&rsquo;d send Dan and some of Landon&rsquo;s other collaborators a rough map of the argument and we could see which ideas were doing the work, how much we could get rid of and so on. Maybe between us we could come up with a proof from <a href="https://en.wikipedia.org/wiki/Proofs_from_THE_BOOK">the Book</a>, where, according to Paul Erdős, God keeps the most beautiful proofs of all the theorems.</p>
+
+  <p>That night, as I was about to write to Dan, a Google search turned up a paper by Hongyang Wang called <a href="https://arxiv.org/abs/2612.33470"><em>A proof of the Borodin-Kostochka conjecture</em></a>. Wang had <a href="https://doi.org/10.5281/zenodo.25456630">posted it on Zenodo</a> and submitted it to arXiv two days earlier, on December 20. (I got the email announcing his paper the next morning.)</p>
+
+  <p>I couldn&rsquo;t believe it. I was somewhat discouraged and also really happy. I&rsquo;d wanted to prove BK for Landon, but mostly I just wanted somebody to prove it.</p>
+
+  <p>Given the dates, you might think Chris and I had formalized Wang&rsquo;s argument in Lean. By the time I came across his paper, Lean had already checked our own proof. (Wang has since <a href="https://doi.org/10.5281/zenodo.25596892">formalized his proof in Lean</a> too.) But the similarities were surreal. We&rsquo;d even come up with slightly different versions of the same rather peculiar way of keeping score as we moved vertices around. Had any of our agents seen his paper?</p>
+
+  <p>I wrote to Wang that night and he wrote back that he&rsquo;d been thinking about BK since he was an undergraduate. I told him I&rsquo;d check the logs and let him know what we found either way.</p>
+
+  <p>We went through the project files and <a href="https://github.com/brianrabern/bkdb/blob/7570f2f/docs/WANG_MAP.md#review-of-the-agent-logs">all the recorded Codex and Claude sessions</a>, including Chris&rsquo;s. Two agents had searched for recent proofs of BK that very day, so I went back and looked at both sets of results. Wang&rsquo;s paper was in neither. The first mention of the arXiv number in the logs is me telling the agents about it.</p>
+
+  <p>So I&rsquo;m pretty confident we arrived at our first proof independently. In the meantime we&rsquo;d started using some of Wang&rsquo;s ideas to simplify our proof and some of ours to simplify his. By the next morning, December 23, we had a second proof checked in Lean, <a href="https://github.com/brianrabern/bkdb/blob/7570f2f/docs/STATUS.md#L646">shorter</a> and, I think, considerably more elegant. We submitted <a href="https://arxiv.org/abs/2612.39535">our paper</a> to arXiv that morning.</p>
+
+  <p>So the few months I&rsquo;d had in mind turned out to be less than a day. Philosophy is sometimes characterized as &ldquo;thinking in slow motion,&rdquo; which I think is a pretty good description of the way my brother did mathematics too. One of the things I liked about academic life was that you could spend years thinking about a single problem. It hadn&rsquo;t occurred to me that this might turn out to be something of a historical luxury.</p>
+
+  <p>Quite apart from my worries about AI safety and alignment, I wonder how much of our intellectual life we&rsquo;re going to end up handing over to AI. How many of the puzzles I used to send Landon would I have run by an AI first? And if I&rsquo;d gotten a perfectly good solution in thirty seconds, how many of them would I still have sent him?</p>
+
+  <p>I have been poking around in the proof, by the way. Here&rsquo;s what I wrote to one of the agents a few days later.</p>
+
+  <blockquote>&ldquo;keep going, find the joints. if we can get new and interesting proofs of brooks do that too&rdquo;</blockquote>
+
+  <p>There&rsquo;s something a little odd about all this. I&rsquo;d spent months trying to get a computer to do the very thing my brother would have most enjoyed spending the rest of his life doing. Although, knowing Landon, getting a computer to do it would have been pretty high on the list too.</p>
+
+  <p class="break" role="separator">&#8258;</p>
+
+  <p>There&rsquo;s one thing I left out about Wang&rsquo;s first email.</p>
+
+  <p>He told me how much he admired Landon&rsquo;s work and what reading his papers on BK had meant to him.</p>
+
+  <p>I&rsquo;d spent months gathering up everything of Landon&rsquo;s I could find in the hope that somebody, or something, could pick it up and carry on with it.</p>
+
+  <p>Somebody already had.</p>
+
+  <p>I wish we could tell Landon that a computer had generated a proof of BK.</p>
+</article>
+
+<footer>
+  <a href="https://arxiv.org/abs/2612.39535">Read the paper</a><span class="dot">·</span><a href="https://github.com/brianrabern/bkdb">Explore the project and Lean proofs</a>
+</footer>
+</main>
+</body>
+</html>
